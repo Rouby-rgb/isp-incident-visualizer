@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ISP Incident Impact Visualizer{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Overview Stats -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-icon nodes-icon"></div>
+            <div class="stat-content">
+                <span class="stat-value" id="total-nodes">--</span>
+                <span class="stat-label">Total Nodes</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon customers-icon"></div>
+            <div class="stat-content">
+                <span class="stat-value" id="total-customers">--</span>
+                <span class="stat-label">Customers</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon revenue-icon"></div>
+            <div class="stat-content">
+                <span class="stat-value" id="hourly-revenue">--</span>
+                <span class="stat-label">Hourly Revenue</span>
+            </div>
+        </div>
+        <div class="stat-card alert">
+            <div class="stat-icon incidents-icon"></div>
+            <div class="stat-content">
+                <span class="stat-value" id="active-incidents">0</span>
+                <span class="stat-label">Active Incidents</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Visualization Area -->
+    <section class="visualization-section">
+        <div class="viz-panel network-panel">
+            <div class="panel-header">
+                <h2>Network Topology</h2>
+                <div class="panel-controls">
+                    <button id="reset-view-btn" class="btn-secondary">Reset View</button>
+                    <button id="refresh-btn" class="btn-secondary">Refresh</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div id="network-graph" class="network-visualization"></div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color core"></span> Core</div>
+                    <div class="legend-item"><span class="legend-color aggregation"></span> Aggregation</div>
+                    <div class="legend-item"><span class="legend-color access"></span> Access</div>
+                    <div class="legend-item"><span class="legend-color failed"></span> Failed</div>
+                    <div class="legend-item"><span class="legend-color degraded"></span> Degraded</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-panel info-panel">
+            <div class="panel-header">
+                <h2>Node Details</h2>
+            </div>
+            <div class="panel-content" id="node-details">
+                <p class="placeholder-text">Click a node to view details</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="impact-panel">
+            <h3>Current Impact</h3>
+            <div id="current-impact" class="impact-content">
+                <div class="no-impact">No active incidents</div>
+            </div>
+        </div>
+
+        <div class="impact-panel">
+            <h3>Active Incidents</h3>
+            <div id="incidents-list" class="incidents-list">
+                <div class="no-incidents">No active incidents</div>
+            </div>
+        </div>
+
+        <div class="impact-panel">
+            <h3>Quick Simulation</h3>
+            <div class="quick-sim-form">
+                <select id="quick-sim-node" class="form-control">
+                    <option value="">Select a node...</option>
+                </select>
+                <select id="quick-sim-type" class="form-control">
+                    <option value="hardware_failure">Hardware Failure</option>
+                    <option value="power_outage">Power Outage</option>
+                    <option value="fiber_cut">Fiber Cut</option>
+                    <option value="software_failure">Software Failure</option>
+                </select>
+                <select id="quick-sim-severity" class="form-control">
+                    <option value="minor">Minor</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="major" selected>Major</option>
+                    <option value="critical">Critical</option>
+                </select>
+                <button id="quick-sim-btn" class="btn-primary">Simulate</button>
+                <button id="reset-sim-btn" class="btn-danger">Reset All</button>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/network-visualizer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/impact-dashboard.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize the dashboard
+        const dashboard = new ImpactDashboard();
+        dashboard.initialize();
+    });
+</script>
+{% endblock %}

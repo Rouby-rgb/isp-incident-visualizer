@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Simulation - ISP Incident Impact Visualizer{% endblock %}
+
+{% block content %}
+<div class="simulation-container">
+    <div class="simulation-header">
+        <h1>Failure Simulation</h1>
+        <p>Simulate network failures and analyze their impact on customers and revenue.</p>
+    </div>
+
+    <div class="simulation-grid">
+        <!-- Simulation Controls -->
+        <section class="sim-controls-panel">
+            <h2>Simulation Parameters</h2>
+            <form id="simulation-form" class="sim-form">
+                <div class="form-group">
+                    <label for="target-type">Target Type</label>
+                    <select id="target-type" name="target_type" class="form-control">
+                        <option value="node">Network Node</option>
+                        <option value="link">Network Link</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-id">Target</label>
+                    <select id="target-id" name="target_id" class="form-control">
+                        <option value="">Select target...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="failure-type">Failure Type</label>
+                    <select id="failure-type" name="failure_type" class="form-control">
+                        <option value="hardware_failure">Hardware Failure</option>
+                        <option value="software_failure">Software Failure</option>
+                        <option value="power_outage">Power Outage</option>
+                        <option value="fiber_cut">Fiber Cut</option>
+                        <option value="configuration_error">Configuration Error</option>
+                        <option value="capacity_exceeded">Capacity Exceeded</option>
+                        <option value="security_incident">Security Incident</option>
+                        <option value="natural_disaster">Natural Disaster</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity</label>
+                    <select id="severity" name="severity" class="form-control">
+                        <option value="minor">Minor (P4)</option>
+                        <option value="moderate">Moderate (P3)</option>
+                        <option value="major" selected>Major (P2)</option>
+                        <option value="critical">Critical (P1)</option>
+                        <option value="catastrophic">Catastrophic (P0)</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="preview-btn" class="btn-secondary">Preview Impact</button>
+                    <button type="submit" class="btn-primary">Run Simulation</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Network Visualization -->
+        <section class="sim-viz-panel">
+            <h2>Network View</h2>
+            <div id="sim-network-graph" class="network-visualization"></div>
+        </section>
+
+        <!-- Results Panel -->
+        <section class="sim-results-panel">
+            <h2>Simulation Results</h2>
+            <div id="simulation-results" class="results-content">
+                <div class="placeholder-text">
+                    <p>Configure and run a simulation to see results.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Details -->
+        <section class="sim-impact-panel">
+            <h2>Impact Analysis</h2>
+            <div id="impact-analysis" class="impact-content">
+                <div class="placeholder-text">
+                    <p>Impact analysis will appear here after simulation.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <h2>Scenario Comparison</h2>
+        <div class="comparison-controls">
+            <p>Compare potential impact of different node failures:</p>
+            <div id="comparison-nodes" class="comparison-node-list"></div>
+            <button id="compare-btn" class="btn-secondary">Compare Selected</button>
+        </div>
+        <div id="comparison-results" class="comparison-results"></div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/network-visualizer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/impact-dashboard.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize simulation page
+        const simPage = new SimulationPage();
+        simPage.initialize();
+    });
+</script>
+{% endblock %}

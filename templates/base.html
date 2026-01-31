@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ISP Incident Impact Visualizer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>MetroNet ISP</h1>
+                <span class="subtitle">Incident Impact Visualizer</span>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('dashboard.index') }}" class="nav-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}">Dashboard</a>
+                <a href="{{ url_for('dashboard.simulation_page') }}" class="nav-link {% if request.endpoint == 'dashboard.simulation_page' %}active{% endif %}">Simulation</a>
+            </nav>
+            <div class="header-status">
+                <span id="network-health-indicator" class="status-indicator healthy"></span>
+                <span id="network-health-text">Network Healthy</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 MetroNet ISP - Incident Impact Visualizer v1.0</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/api-client.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
